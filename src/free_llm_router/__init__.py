@@ -1,0 +1,82 @@
+"""Free LLM Router public API."""
+
+from .client import AsyncClient, AsyncLLMClient, Client, LLMClient, SyncStream
+from .config import (
+    Config,
+    ConfigError,
+    FreeLLMConfig,
+    ProviderConfig,
+    ProviderCredential,
+    RouterConfig,
+    TransportConfig,
+    load_config,
+    load_default_config,
+    resolve_config_path,
+)
+from .errors import (
+    AllRoutesFailed,
+    ClientClosedError,
+    ConfigurationError,
+    FreeLLMError,
+    KeyPoolExhausted,
+    NoCredentialsError,
+    NoFreeModelsError,
+    ProviderError,
+    StreamInterruptedError,
+    UnknownProviderError,
+)
+from .registry import get_provider_spec, list_provider_specs
+from .types import (
+    ChatRequest,
+    ChatResponse,
+    FreeStatus,
+    FreeTierInfo,
+    FreeTierKind,
+    ModelInfo,
+    ProviderHealth,
+    RouteTarget,
+    StreamChunk,
+    Usage,
+)
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "AllRoutesFailed",
+    "AsyncClient",
+    "AsyncLLMClient",
+    "ChatRequest",
+    "ChatResponse",
+    "Client",
+    "ClientClosedError",
+    "Config",
+    "ConfigError",
+    "ConfigurationError",
+    "FreeLLMConfig",
+    "FreeLLMError",
+    "FreeStatus",
+    "FreeTierInfo",
+    "FreeTierKind",
+    "KeyPoolExhausted",
+    "LLMClient",
+    "ModelInfo",
+    "NoCredentialsError",
+    "NoFreeModelsError",
+    "ProviderConfig",
+    "ProviderCredential",
+    "ProviderError",
+    "ProviderHealth",
+    "RouteTarget",
+    "RouterConfig",
+    "StreamChunk",
+    "StreamInterruptedError",
+    "SyncStream",
+    "TransportConfig",
+    "UnknownProviderError",
+    "Usage",
+    "get_provider_spec",
+    "list_provider_specs",
+    "load_config",
+    "load_default_config",
+    "resolve_config_path",
+]

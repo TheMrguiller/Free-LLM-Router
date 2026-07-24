@@ -1,0 +1,4 @@
+# One key or env:NAME reference per line. Rename to openrouter.keys;
+# .gitignore excludes *.keys.
+env:OPENROUTER_KEY_1
+env:OPENROUTER_KEY_2

@@ -1,0 +1,200 @@
+[router]
+strategy = "least_loaded"
+max_attempts_per_request = 8
+max_attempts_per_provider = 3
+default_cooldown_seconds = 60
+respect_retry_after = true
+
+[transport]
+http2 = true
+max_connections = 100
+max_keepalive_connections = 20
+request_timeout_seconds = 60
+
+# Keys can live here, come from `env:NAME`, api_key_files, `free-llm keys set`,
+# or FREE_LLM_<PROVIDER>_API_KEYS. Do not commit this file with secrets.
+# Disabled blocks do not resolve their secrets.
+[providers.gemini]
+enabled = true
+default_model = "gemini-2.5-flash-lite"
+
+[providers.gemini.options]
+# Confirm these keys belong to a free-tier project before enabling auto routing.
+free_tier_project_confirmed = false
+
+[providers.openrouter]
+enabled = true
+default_model = "openrouter/free"
+
+[providers.llm7]
+enabled = false
+api_keys = ["env:LLM7_FREE_TOKENS"]
+default_model = "default"
+
+[providers.llm7.options]
+# Confirm Free tokens only; the adapter never selects `pro` models.
+free_token_confirmed = false
+
+[providers.groq]
+enabled = false
+api_keys = ["env:GROQ_KEY_1", "env:GROQ_KEY_2"]
+
+[providers.groq.options]
+free_plan_confirmed = false
+# If you set a non-official base_url, confirm the destination explicitly.
+# Its catalog will still be UNKNOWN and calls will require allow_paid.
+# custom_base_url_confirmed = false
+
+[providers.cerebras]
+enabled = false
+api_keys = ["env:CEREBRAS_KEYS"]
+
+[providers.cerebras.options]
+# Cerebras is a $5 / 30-day trial and requires include_trials=true.
+trial_credit_remaining_confirmed = false
+no_purchased_credits_confirmed = false
+
+[providers.zai]
+enabled = false
+api_keys = ["env:ZAI_API_KEYS"]
+
+# Local Ollama needs no key. The endpoint is detected as local.
+[providers.ollama]
+enabled = false
+base_url = "http://localhost:11434"
+
+[providers.cloudflare]
+enabled = false
+
+[providers.cloudflare.options]
+# Set true only after confirming the plan will not bill overage.
+no_paid_overage_confirmed = false
+
+[[providers.cloudflare.credentials]]
+api_key = "env:CLOUDFLARE_ACCOUNT_A_TOKEN"
+quota_group = "cloudflare-account-a"
+account_id = "YOUR_ACCOUNT_A_ID"
+
+[[providers.cloudflare.credentials]]
+api_key = "env:CLOUDFLARE_ACCOUNT_B_TOKEN"
+quota_group = "cloudflare-account-b"
+account_id = "YOUR_ACCOUNT_B_ID"
+
+# The following two tokens belong to the same account and share quota.
+# Provider-level `quota_group` is the shared default for simple `api_keys`.
+[providers.mistral]
+enabled = false
+api_keys = ["env:MISTRAL_KEYS"]
+quota_group = "mistral-primary-account"
+
+[providers.mistral.options]
+# Set true only after confirming the org is still in Free mode.
+free_mode_confirmed = false
+
+# Monthly credits stay out of auto until you confirm remaining balance.
+# To opt into automatic routing, enable the provider and set both options true.
+[providers.vercel]
+enabled = false
+api_keys = ["env:VERCEL_AI_GATEWAY_KEYS"]
+
+[providers.vercel.options]
+automatic = false
+free_credit_confirmed = false
+
+[providers.huggingface]
+enabled = false
+api_keys = ["env:HUGGINGFACE_API_KEYS"]
+
+[providers.huggingface.options]
+automatic = false
+free_credit_confirmed = false
+
+[providers.modelscope]
+enabled = false
+api_keys = ["env:MODELSCOPE_API_KEYS"]
+
+[providers.modelscope.options]
+# API-Inference is a non-commercial / non-production service.
+non_commercial_use_confirmed = false
+
+# Trial providers do not enter auto unless include_trials=true.
+[providers.cohere]
+enabled = false
+api_keys = ["env:COHERE_TRIAL_KEYS"]
+
+[providers.cohere.options]
+evaluation_key_confirmed = false
+
+[providers.nvidia]
+enabled = false
+api_keys = ["env:NVIDIA_NIM_KEYS"]
+
+[providers.nvidia.options]
+developer_access_confirmed = false
+
+[providers.siliconflow]
+enabled = false
+api_keys = ["env:SILICONFLOW_API_KEYS"]
+
+[providers.siliconflow.options]
+# Free models require account identity verification.
+identity_verified_confirmed = false
+
+# watsonx.ai Runtime exchanges each API key for a temporary IAM token.
+# Configure base_url / region once under [providers.ibm]; every credential
+# profile must use that same regional endpoint.
+[providers.ibm]
+enabled = false
+
+[providers.ibm.options]
+lite_plan_confirmed = false
+
+[[providers.ibm.credentials]]
+api_key = "env:IBM_CLOUD_ACCOUNT_A_KEY"
+quota_group = "ibm-project-a"
+project_id = "YOUR_PROJECT_A_ID"
+
+[[providers.ibm.credentials]]
+api_key = "env:IBM_CLOUD_ACCOUNT_B_KEY"
+quota_group = "ibm-project-b"
+project_id = "YOUR_PROJECT_B_ID"
+
+# Fireworks stops after the starter dollar only if there is no payment method.
+# Calls also need include_trials=true.
+[providers.fireworks]
+enabled = false
+api_keys = ["env:FIREWORKS_API_KEYS"]
+
+[providers.fireworks.options]
+trial_credit_remaining_confirmed = false
+no_payment_method_confirmed = false
+
+# Scaleway bills automatically from token 1,000,001 and has no hard cut-off.
+# Enable only with include_trials=true, allow_paid=true, and external controls.
+[providers.scaleway]
+enabled = false
+api_keys = ["env:SCALEWAY_SECRET_KEYS"]
+
+[providers.scaleway.options]
+free_tier_remaining_confirmed = false
+paid_overage_risk_confirmed = false
+
+# AI21 offers a three-month starter credit and stops without billing data.
+# Requires include_trials=true.
+[providers.ai21]
+enabled = false
+api_keys = ["env:AI21_API_KEYS"]
+default_model = "jamba-mini"
+
+[providers.ai21.options]
+trial_credit_remaining_confirmed = false
+no_billing_information_confirmed = false
+
+# DashScope also needs include_trials=true on the call. Set the confirmation
+# true only after enabling Free Quota Only in the regional console.
+[providers.dashscope]
+enabled = false
+api_keys = ["env:DASHSCOPE_API_KEYS"]
+
+[providers.dashscope.options]
+free_quota_only_confirmed = false
